@@ -7,7 +7,7 @@ A reusable birthday website template for GitHub Pages. It keeps the original typ
 1. Download or fork this repository.
 2. Open **`config.js`**.
 3. Change the birthday person's name, date, optional age, music title and music filename.
-4. Put your photos into the `assets/` and `assetbook/` folders.
+4. Create a file named 'assets' and 'assetbook', put your photos into the `assets/` and `assetbook/` folders.
 5. Update the photo filenames in `config.js` so they match your files.
 6. Commit and push the changes to GitHub.
 
