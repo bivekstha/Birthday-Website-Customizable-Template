@@ -1,90 +1,84 @@
-# 🎂 Customizable Birthday Website Template
+# Friends Birthday Website
 
-A beautiful, interactive, and customizable birthday website template built using **HTML, CSS, and JavaScript**.
+A reusable birthday website template for GitHub Pages. It keeps the original typography, colours, layout, visual effects and animations, while using friendly birthday wording instead of romantic/personalised copy.
 
-Create a personalized birthday surprise for anyone by adding your own photos, messages, background music, and memories. Make every celebration special with your own creative touch! ❤️
+## Quick setup (no coding required)
 
-## ✨ Features
+1. Download or fork this repository.
+2. Open **`config.js`**.
+3. Change the birthday person's name, date, optional age, music title and music filename.
+4. Put your photos into the `assets/` and `assetbook/` folders.
+5. Update the photo filenames in `config.js` so they match your files.
+6. Commit and push the changes to GitHub.
 
-- 🎨 Attractive and interactive website design
-- 📸 Customizable photos and memories
-- 📖 Photo book and image gallery
-- 🎵 Background music
-- 💌 Personalized birthday messages
-- 📱 Easy-to-customize website content
-- 🚀 Free hosting with GitHub Pages
+### The only file most people need to edit: `config.js`
 
-## 🛠️ Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript
-- MP3 audio
-
-## 📂 Project Structure
-
-```text
-birthday/
-│
-├── index.html
-├── style.css
-├── script.js
-├── music.mp3
-│
-├── assets/
-│   ├── img1.jpg
-│   ├── img2.jpg
-│   └── ...
-│
-├── assetbook/
-│   ├── book1.jpg
-│   ├── book2.jpg
-│   └── ...
-│
-└── README.md
+```js
+window.BIRTHDAY_CONFIG = {
+  name: "Alex",
+  date: "2027-04-18", // YYYY-MM-DD
+  age: "21",          // Optional; use "" to hide it
+  introTitle: "HAPPY BIRTHDAY, FRIEND!",
+  musicTitle: "Our Birthday Playlist",
+  music: "music.mp3",
+  photos: {
+    cover: "assetbook/cover.png",
+    feature: "assetbook/main-photo.webp",
+    gallery: [
+      "assets/img1.jpg",
+      "assets/img2.png",
+      "assets/img3.webp",
+      "assets/img4.jpg",
+      "assets/img5.jpg",
+      "assets/img6.jpg",
+      "assets/img7.jpg"
+    ],
+    book: [
+      "assetbook/book1.jpg",
+      "assetbook/book2.jpg",
+      "assetbook/book3.jpg",
+      "assetbook/book4.jpg"
+    ]
+  }
+};
 ```
 
-## 🚀 How to Use
+Use your own date in `YYYY-MM-DD` format. The website automatically formats the date for the page and countdown.
 
-1. Fork or download this repository.
-2. Clone the repository to your computer.
-3. Open the project folder in VS Code or another code editor.
-4. Replace the existing images with your own photos.
-5. Customize the text and birthday messages in `index.html`.
-6. Replace `music.mp3` with your preferred background music.
-7. Modify `style.css` to personalize the appearance.
-8. Update `script.js` if you want to customize the interactions.
+## Adding photos
 
-**Important:** Keep the filenames and folder structure consistent, or update the corresponding paths in the code.
+- `photos.cover`: welcome-screen and memory-book cover image.
+- `photos.feature`: large editorial cover image.
+- `photos.gallery`: up to seven images used in the photo gallery, floating photo cards and camera.
+- `photos.book`: four images used inside the flip-book.
 
-## 🌐 Deploy Using GitHub Pages
+JPG, JPEG, PNG, WEBP and GIF are supported. Filenames and letter case must match exactly (GitHub Pages hosting is case-sensitive).
 
-You can host your website for free using GitHub Pages.
+## Changing the music
 
-1. Upload your project files to a GitHub repository.
+Place your audio file in the project root, then set `music` in `config.js` to its filename, for example `"birthday-song.mp3"`. MP3, OGG and WAV are supported by modern browsers. The browser may wait for the visitor's first click before playing audio.
+
+## Publish with GitHub Pages
+
+1. Push the project files to a GitHub repository.
 2. Open **Settings → Pages**.
-3. Under **Build and deployment**, select `Deploy from a branch`.
-4. Choose the `main` branch and `/(root)` folder.
-5. Click **Save**.
-6. Wait for deployment and open your published website URL.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select the `main` branch and `/ (root)` folder, then save.
+5. Wait for GitHub Pages to publish the site.
 
-## 🎁 Customization Ideas
+## Project files
 
-You can use this template for:
-- Birthday surprises
-- Birthday photo galleries
-- Personalized digital gifts
-- Special occasion websites
-- Memory and photo-book websites
+- `index.html` — page structure and birthday content.
+- `style.css` — original design, fonts, layout, colours and animations.
+- `script.js` — countdown, gallery, camera, book, music controls and interactions.
+- `config.js` — simple personalisation settings; edit this file first.
+- `assets/` — gallery photos.
+- `assetbook/` — cover and keepsake-book photos.
+- `music.mp3` — sample/default soundtrack; replace it with your own audio.
 
-## 💖 Credits
+## Notes
 
-Created with love and creativity.
-
-Feel free to fork, customize, and use this template for your own projects.
-
-If you find this project useful, consider giving it a ⭐ on GitHub!
-
----
-
-**Made with ❤️ using HTML, CSS & JavaScript.**
+- No build tools, frameworks or package installation are required.
+- Keep all paths relative so the site works on GitHub Pages project URLs.
+- To preserve the design, avoid editing `style.css` unless you intentionally want to customise the appearance.
+- Only use photos, audio and other media that you own or have permission to publish.
